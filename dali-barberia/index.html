@@ -553,12 +553,12 @@ const BASE='https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/glt
 let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});}catch(e){fallo();}
 if(renderer)(async()=>{
 const scene=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(30,1,.1,200);const POS=new THREE.Vector3(5.5,2.6,13.5);cam.position.copy(POS);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+const cam=new THREE.PerspectiveCamera(30,1,.1,200);const POS=new THREE.Vector3(6.5,2.4,17.5);cam.position.copy(POS);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
 caja.appendChild(renderer.domElement);
 scene.add(new THREE.HemisphereLight(0xfff3e0,0x1a140c,.8));
 const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(6,8,10);scene.add(key);
-const rim=new THREE.DirectionalLight(0xd4a53c,3);rim.position.set(-8,4,-8);scene.add(rim);
+const rim=new THREE.DirectionalLight(0xd4a53c,1.4);rim.position.set(-8,4,-8);scene.add(rim);
 const fill=new THREE.DirectionalLight(0xffe7c4,.5);fill.position.set(-8,0,6);scene.add(fill);
 let gltf;try{gltf=await new GLTFLoader().loadAsync(BASE+'LeePerrySmith.glb');}catch(e){fallo();return;}
 const tl=new THREE.TextureLoader();
@@ -603,7 +603,7 @@ function aplicar(){for(const[m,TT,AA]of[[pelo,cur.T,cur.A],[barba,cur.B,cur.BA]]
   for(let i=0;i<N;i++){const t=TT[i]+.012;P.setXYZ(i,hp.getX(i)+hnr.getX(i)*t,hp.getY(i)+hnr.getY(i)*t,hp.getZ(i)+hnr.getZ(i)*t);const k=k0[i];Cc.setXYZW(i,C1.r*k,C1.g*k,C1.b*k,AA[i]);}
   P.needsUpdate=true;Cc.needsUpdate=true;m.geometry.computeVertexNormals();}}
 function fijar(o){cur.T.set(o.T);cur.A.set(o.A);cur.B.set(o.B);cur.BA.set(o.BA);aplicar();}
-const ctr=new OrbitControls(cam,renderer.domElement);ctr.target.set(0,1.3,0);ctr.enableZoom=false;ctr.enablePan=false;ctr.enableDamping=true;ctr.autoRotate=true;ctr.autoRotateSpeed=1.4;ctr.minPolarAngle=1.15;ctr.maxPolarAngle=1.75;
+const ctr=new OrbitControls(cam,renderer.domElement);ctr.target.set(0,1.1,0);ctr.enableZoom=false;ctr.enablePan=false;ctr.enableDamping=true;ctr.autoRotate=true;ctr.autoRotateSpeed=1.4;ctr.minPolarAngle=1.15;ctr.maxPolarAngle=1.75;
 renderer.domElement.addEventListener('pointerdown',()=>ctr.autoRotate=false);
 function tam(){const w=caja.clientWidth,h=caja.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
  if(w>900)cam.setViewOffset(w,h,-w*.14,0,w,h);else cam.setViewOffset(w,h,0,h*.04,w,h);
