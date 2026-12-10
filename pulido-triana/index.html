@@ -356,7 +356,6 @@ gsap.matchMedia().add('(min-width:901px) and (prefers-reduced-motion:no-preferen
  document.querySelectorAll('.bf').forEach(f=>{
   gsap.fromTo(f,{clipPath:'inset(18% 8% 18% 8% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 24px)',ease:'power2.out',scrollTrigger:{trigger:f,start:'top 92%',end:'top 45%',scrub:true}});
   gsap.fromTo(f.querySelector('img'),{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}});});
- gsap.from('.ct.on,.tabs',{y:50,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.carta',start:'top 75%'}});
  gsap.from('#gig',{scale:.5,opacity:.2,ease:'none',scrollTrigger:{trigger:'.gig',start:'top bottom',end:'bottom bottom',scrub:true}});
 });
 })();
