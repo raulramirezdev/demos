@@ -191,6 +191,55 @@ legend{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppe
  .demo{bottom:78px;right:50%;transform:translateX(50%)}
  footer{padding-bottom:100px}
 }
+
+/* collage portada */
+.collage{position:relative;padding:0 0 56px 56px}
+.collage .foto-h{aspect-ratio:4/5}
+.foto-m{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:3/4;border-radius:22px;overflow:hidden;border:6px solid #fff;box-shadow:0 20px 50px rgba(29,36,22,.18);background:var(--verde-c)}
+.foto-m img{width:100%;height:100%;object-fit:cover}
+.flota{position:absolute;background:#fff;border-radius:18px;padding:14px 18px;box-shadow:0 16px 40px rgba(29,36,22,.16);font-size:.85rem;animation:flot 6s ease-in-out infinite}
+.flota b{display:block;font-size:1rem}.flota small{color:var(--gris)}
+.f1{top:28px;right:-18px}.f1 .est{font-size:.95rem}
+.f2{right:24px;bottom:96px;display:flex;gap:10px;align-items:center;animation-delay:-3s}.f2 svg{width:24px;height:24px;color:var(--verde)}
+@keyframes flot{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.flota{animation:none}}
+.chip{display:none}
+/* mapa del pie */
+.mapa-pie{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center;background:var(--crema);border:1px solid var(--linea);border-radius:32px;padding:48px}
+.pie-svg{text-align:center}
+.pie-svg svg{width:100%;max-width:280px;height:auto}
+.z{fill:rgba(125,162,58,.12);stroke:rgba(78,107,31,.35);stroke-width:1.5;cursor:pointer;transition:fill .25s}
+.z:hover,.z.on{fill:rgba(125,162,58,.55)}
+g.z ellipse{fill:inherit;stroke:inherit}
+.pista{font-size:.85rem;color:var(--gris);margin-top:10px}
+.zbtns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.zbtns button{font:inherit;font-size:.9rem;padding:9px 16px;border-radius:999px;border:1px solid var(--linea);background:#fff;cursor:pointer;transition:all .2s}
+.zbtns button:hover{border-color:var(--tinta)}
+.zbtns button.on{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.zcard{background:#fff;border:1px solid var(--linea);border-radius:22px;padding:30px;min-height:250px;animation:fadeUp .45s var(--ease)}
+.zcard h3{font-family:"Fraunces",serif;font-weight:500;font-size:1.6rem;margin-bottom:8px}
+.zcard p{color:var(--gris)}
+.zcard ul{list-style:none;margin:18px 0 22px;display:grid;gap:8px}
+.zcard li{display:flex;gap:10px;align-items:flex-start}.zcard li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--verde);margin-top:8px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* reseñas en movimiento */
+.gres.mov{display:flex;gap:16px;width:max-content;animation:desliza 60s linear infinite}
+.gres.mov:hover{animation-play-state:paused}
+.gres.mov .gr{width:340px;flex:none;opacity:1;transform:none}
+.gviewport{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+@keyframes desliza{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.gres.mov{animation:none}}
+/* preguntas */
+.faqw{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.faq details{border-bottom:1px solid var(--linea);padding:20px 0}
+.faq details:first-child{border-top:1px solid var(--tinta)}
+.faq summary{cursor:pointer;font-family:"Fraunces",serif;font-size:1.25rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:"DM Sans",sans-serif;font-size:1.4rem;color:var(--verde-o);transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{color:var(--gris);margin-top:10px;max-width:36rem}
+@media(max-width:980px){.mapa-pie,.faqw{grid-template-columns:1fr;padding:32px}.collage{padding:0 0 40px 32px}.f1{right:8px}}
+@media(max-width:639px){.mapa-pie{padding:24px;gap:24px}.pie-svg svg{max-width:200px}.collage{padding:0 0 36px 24px}.foto-m{width:42%}.f2{display:none}.f1{top:12px;right:8px;padding:10px 14px}.zcard{padding:22px;min-height:0}.gres.mov .gr{width:280px}}
 </style>
 </head>
 <body>
@@ -202,7 +251,7 @@ legend{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppe
       <span><b>Clínica del Pie</b><small>Constancia · Triana</small></span>
     </a>
     <nav class="menu" aria-label="Secciones">
-      <a href="#tratamientos">Tratamientos</a><a href="#pisada">Estudio de la pisada</a><a href="#clinica">La clínica</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a>
+      <a href="#tratamientos">Tratamientos</a><a href="#pisada">Pisada</a><a href="#clinica">La clínica</a><a href="#donde">¿Dónde te duele?</a><a href="#opiniones">Opiniones</a><a href="#contacto">Contacto</a>
     </nav>
     <button class="btn v" data-res type="button">Pedir cita</button>
   </div>
@@ -221,9 +270,11 @@ legend{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppe
         </div>
         <div class="nota-g"><span class="est">★★★★★</span><span><b>5,0</b> en Google · 21 reseñas</span></div>
       </div>
-      <div class="foto-h">
-        <img data-f="k5" alt="Gabinete de podología de la clínica" fetchpriority="high">
-        <div class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6h5l2 5"/><path d="M8.5 10.5a6 6 0 1 0 7.8 7.8"/></svg><span><b>Acceso adaptado</b>Entrada accesible en silla de ruedas</span></div>
+      <div class="collage">
+        <div class="foto-h"><img data-f="k5" alt="Gabinete de podología de la clínica" fetchpriority="high"></div>
+        <div class="foto-m"><img data-f="k8" alt="Cinta de marcha para el estudio de la pisada"></div>
+        <div class="flota f1"><span class="est">★★★★★</span><b>5,0 en Google</b><small>21 reseñas de pacientes</small></div>
+        <div class="flota f2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6h5l2 5"/><path d="M8.5 10.5a6 6 0 1 0 7.8 7.8"/></svg><span><b>Acceso adaptado</b><small>Entrada accesible en silla de ruedas</small></span></div>
       </div>
     </div>
   </section>
@@ -247,6 +298,29 @@ legend{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppe
         <article class="t rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M9 8h6"/></svg></div><h3>Reconstrucción de uñas</h3><p>Reconstrucción ungueal para uñas dañadas o deformadas.</p><a href="#" data-res="Reconstrucción de uñas">Pedir cita →</a></article>
         <article class="t rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></div><h3>Descargas y ortesis</h3><p>Paddings y protecciones a medida para helomas, úlceras o roces con el calzado.</p><a href="#" data-res="Descargas y ortesis">Pedir cita →</a></article>
         <article class="t rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 16 8"/><path d="M14 4l6 6-2 2-6-6z"/><path d="M4 20l3-1"/></svg></div><h3>Cirugía podológica</h3><p>Cirugía del pie realizada por podólogos. Cuéntanos tu caso por teléfono o WhatsApp.</p><a href="#" data-res="Cirugía podológica">Pedir cita →</a></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="donde" style="padding-top:0">
+    <div class="wrap">
+      <div class="cab rv"><h2>¿Dónde te molesta?</h2><p>Toca la zona del pie y te decimos qué tratamiento suele encajar. Es orientativo: en consulta se valora cada caso.</p></div>
+      <div class="mapa-pie rv">
+        <div class="pie-svg">
+          <svg viewBox="0 0 260 420" role="img" aria-label="Planta del pie con zonas seleccionables">
+            <defs><linearGradient id="gp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efe6"/><stop offset="1" stop-color="#eadfce"/></linearGradient></defs>
+            <path d="M120 70c38-6 74 6 86 40 12 34 4 74-6 110-9 33-14 62-12 96 2 40-22 82-66 84-44 2-70-32-68-74 2-34 10-56 8-88-2-30-18-52-16-86 2-46 34-76 74-82z" fill="url(#gp)" stroke="#c9b9a3" stroke-width="2"/>
+            <g class="z" data-z="unas"><ellipse cx="64" cy="70" rx="20" ry="25"/><ellipse cx="103" cy="44" rx="14" ry="18"/><ellipse cx="136" cy="38" rx="13" ry="16"/><ellipse cx="166" cy="44" rx="12" ry="15"/><ellipse cx="193" cy="60" rx="11" ry="13"/></g>
+            <path class="z" data-z="antepie" d="M62 112c30-18 112-22 146 0 6 22 2 44-4 62-46-10-104-10-146 4-4-22-2-46 4-66z"/>
+            <path class="z" data-z="puente" d="M56 192c40-14 100-14 142-2-6 30-10 58-12 86-36-6-80-6-118 2-2-30-6-56-12-86z"/>
+            <path class="z" data-z="talon" d="M70 292c34-8 80-8 114 0 2 46-20 80-58 80s-60-34-56-80z"/>
+          </svg>
+          <p class="pista">Toca una zona</p>
+        </div>
+        <div class="pie-info" aria-live="polite">
+          <div class="zbtns" id="zbtns"></div>
+          <div class="zcard" id="zcard"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -290,13 +364,29 @@ legend{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppe
         <div class="g1"><span class="gword">Google</span><div><div style="display:flex;align-items:center;gap:10px"><span class="gnum">5,0</span><span class="est" style="font-size:1.3rem">★★★★★</span></div><small>Basado en 21 reseñas</small></div></div>
         <a class="gbtn" href="https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+del+Pie+Constancia+Sevilla" target="_blank" rel="noopener">Ver todas en Google</a>
       </div>
-      <div class="gres">
+      <div class="gres" id="gres">
         <article class="gr rv"><div class="who"><span class="av" style="background:#1a73e8">F</span><div><b>Fernando S.</b><span class="meta">Hace 4 meses</span></div></div><span class="est">★★★★★</span><p>Muy recomendable. El trato ha sido de 10, muy amable y profesional en todo momento. Se nota que le gusta su trabajo y eso da mucha confianza.</p></article>
         <article class="gr rv"><div class="who"><span class="av" style="background:#0f9d58">A</span><div><b>Agustín F.</b><span class="meta">Hace un año</span></div></div><span class="est">★★★★★</span><p>Sin ninguna duda la mejor clínica para pies de Sevilla. El trato es inmejorable y fueron dos profesionales a la hora de paliar mi dolor.</p></article>
         <article class="gr rv"><div class="who"><span class="av" style="background:#e8710a">M</span><div><b>María Dolores L.</b><span class="meta">Hace 3 años</span></div></div><span class="est">★★★★★</span><p>Llevo varios años acudiendo a esta clínica y el trato y la profesionalidad son inmejorables. Hacen unas reconstrucciones ungueales increíbles.</p></article>
         <article class="gr rv"><div class="who"><span class="av" style="background:#9334e6">N</span><div><b>Nuria B.</b><span class="meta">Hace 2 años</span></div></div><span class="est">★★★★★</span><p>Acudí a su consulta con una urgencia, y me la resolvió sin dolor. Un trato excepcional y muy profesional.</p></article>
         <article class="gr rv"><div class="who"><span class="av" style="background:#d93025">S</span><div><b>S. B.</b><span class="meta">Hace 4 años</span></div></div><span class="est">★★★★★</span><p>Iba con miedo por las heridas que tengo y ni me he enterado. Beatriz tiene unas manos superdelicadas y es muy profesional. Clínica muy limpia y muy puntuales.</p></article>
         <article class="gr rv"><div class="who"><span class="av" style="background:#12b5cb">A</span><div><b>Antonio J. S.</b><span class="meta">Hace un año</span></div></div><span class="est">★★★★★</span><p>Agilidad en las citas, trato muy profesional y muy agradables.</p></article>
+        <article class="gr rv"><div class="who"><span class="av" style="background:#5f6368">M</span><div><b>María V.</b><span class="meta">Hace 4 años</span></div></div><span class="est">★★★★★</span><p>Bea además de ser toda una profesional es un encanto. La clínica muy limpia y acogedora, y sin esperas.</p></article>
+        <article class="gr rv"><div class="who"><span class="av" style="background:#7da23a">M</span><div><b>María F. L.</b><span class="meta">Hace un año</span></div></div><span class="est">★★★★★</span><p>Encantada con el trato recibido. Sin duda repetiré tanto por la calidad profesional como personal, ya que la visita es mucho más amena.</p></article>
+        <article class="gr rv"><div class="who"><span class="av" style="background:#b06000">A</span><div><b>Alejandro B.</b><span class="meta">Hace 10 años</span></div></div><span class="est">★★★★★</span><p>Profesionalidad y buen trato. Muy bien organizado para que no tengas que esperar nada para ser atendido.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" style="padding-bottom:0">
+    <div class="wrap faqw">
+      <div class="rv"><h2>Preguntas frecuentes</h2></div>
+      <div class="faq rv">
+        <details><summary>¿Cómo pido cita?</summary><p>Llamando al 954 28 65 57 o escribiendo por WhatsApp al 604 85 41 32. Desde esta web puedes elegir motivo, día y hora y se abre WhatsApp con el mensaje preparado.</p></details>
+        <details><summary>¿Qué horario tenéis?</summary><p>De lunes a jueves, de 9:30 a 14:00 y de 17:00 a 20:00. Los viernes, de 9:30 a 14:00. Sábados y domingos, cerrado.</p></details>
+        <details><summary>¿La clínica es accesible?</summary><p>Sí, la entrada está adaptada para silla de ruedas.</p></details>
+        <details><summary>¿Hacéis estudio de la pisada y plantillas?</summary><p>Sí. La clínica tiene cinta de marcha para analizar cómo pisas y, a partir de ahí, se hacen las plantillas a tu medida.</p></details>
+        <details><summary>¿Dónde estáis?</summary><p>En la calle Constancia, 18, en Triana (41010 Sevilla).</p></details>
       </div>
     </div>
   </section>
@@ -385,6 +475,25 @@ rdia.addEventListener('change',e=>{const [d,k]=dias[+e.target.value];const sl=[]
 document.getElementById('fres').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const [d]=dias[+f.get('dia')];
  const msg=`Hola, soy ${document.getElementById('rnom').value.trim()}. Quería pedir cita para *${f.get('mot')}* el ${["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][d.getDay()]} ${d.getDate()} de ${MS[d.getMonth()]} a las ${f.get('hora')}, si es posible. ¡Gracias!`;
  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,'_blank');dlg.close();});
+// ¿Dónde te molesta?
+const ZON={
+ unas:{n:"Uñas",t:"Uñas",d:"Uñas encarnadas, engrosadas, dañadas o con mal aspecto.",l:["Quiropodia: corte y fresado de uñas","Reconstrucción de uñas"],m:"Quiropodia"},
+ antepie:{n:"Dedos y parte delantera",t:"Dedos y parte delantera de la planta",d:"Durezas, callos, helomas o roces con el calzado.",l:["Quiropodia: eliminación de durezas y helomas","Descargas y ortesis a medida para evitar roces"],m:"Quiropodia"},
+ puente:{n:"Puente del pie",t:"Puente del pie",d:"Molestias al caminar o correr, cansancio en la planta o pisada que se va hacia dentro o hacia fuera.",l:["Estudio biomecánico de la pisada","Plantillas a medida"],m:"Estudio de la pisada"},
+ talon:{n:"Talón",t:"Talón",d:"Dolor en el talón al levantarte o después de estar mucho de pie.",l:["Estudio biomecánico de la pisada","Plantillas a medida"],m:"Estudio de la pisada"},
+ heridas:{n:"Heridas o roces",t:"Heridas, ampollas o roces",d:"Pequeñas heridas o zonas que rozan con el zapato.",l:["Curas dentro de la quiropodia","Descargas y protecciones a medida"],m:"Descargas y ortesis"}};
+const zb=document.getElementById('zbtns'),zc=document.getElementById('zcard');
+zb.innerHTML=Object.entries(ZON).map(([k,v])=>`<button type="button" data-z="${k}">${v.n}</button>`).join('');
+function zona(k){const v=ZON[k];document.querySelectorAll('[data-z]').forEach(e=>e.classList.toggle('on',e.dataset.z===k));
+ zc.style.animation='none';void zc.offsetWidth;zc.style.animation='';
+ zc.innerHTML=`<h3>${v.t}</h3><p>${v.d}</p><ul>${v.l.map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn v" type="button" data-cita="${v.m}">Pedir cita para esto</button>`;
+ zc.querySelector('[data-cita]').onclick=()=>{const r=rmot.querySelector(`input[value="${v.m}"]`);if(r)r.checked=true;dlg.showModal();};}
+document.querySelectorAll('[data-z]').forEach(e=>e.addEventListener('click',()=>zona(e.dataset.z)));
+zona('puente');
+// reseñas en movimiento
+const gres=document.getElementById('gres');const vp=document.createElement('div');vp.className='gviewport';gres.parentNode.insertBefore(vp,gres);vp.appendChild(gres);
+gres.classList.add('mov');gres.querySelectorAll('.gr').forEach(g=>{g.classList.remove('rv');});gres.innerHTML+=gres.innerHTML;
+
 </script>
 </body>
 </html>
