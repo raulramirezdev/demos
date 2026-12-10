@@ -334,7 +334,7 @@ dialog{background:#151515;color:#efe9dc}dialog .x{color:#efe9dc}
 /* Portada con selector de fotos */
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .hero2{position:relative;height:100svh;min-height:560px;width:100%;overflow:hidden;color:#fff;font-family:'Geist',sans-serif}
-.h3d{position:absolute;inset:0;background:radial-gradient(60% 70% at 62% 48%,#2a2418 0%,#0d0d0d 70%)}
+.h3d{position:absolute;inset:0;background:radial-gradient(70% 80% at 62% 45%,#e4e1dc 0%,#cfcbc5 60%,#bdb8b1 100%)}
 .h3d canvas{display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y}
 .h3d canvas:active{cursor:grabbing}
 .h3d .err{position:absolute;inset:0;display:grid;place-items:center;color:#8f897f}
@@ -362,6 +362,17 @@ dialog{background:#151515;color:#efe9dc}dialog .x{color:#efe9dc}
 @media(max-width:767px){.h2top{flex-direction:column;gap:24px}.h2fija{display:none}}
 @media(max-width:639px){.h2cont{padding:96px 24px 24px}.h2top h1{font-size:1.9rem}.h2desc{font-size:.875rem}.h2avs{gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.h2avs::-webkit-scrollbar{display:none}.h2avs span{width:40px;height:40px}.h2rol{display:none}.h2meta{padding-bottom:64px}}
 .demo{bottom:auto!important;top:76px;left:auto;right:16px;transform:none}
+
+/* Portada estilo estudio: fondo gris claro y texto oscuro */
+.hero2{color:#141414}
+.h2desc{color:rgba(20,20,20,.75)}
+.h2meta{border-top-color:rgba(0,0,0,.15)}
+.h2rol,.h2fija{color:rgba(20,20,20,.6)}
+.h2meta a{color:#141414;text-decoration-color:var(--oro)}.h2meta a:hover{color:#6b4f12}
+.h2avs i{background:#141414}
+.h2avs span{background:#d6d2cc!important}
+.h2avs button.on span{outline-color:#141414}
+.h3d .err{color:#555}
 </style>
 </head>
 <body>
@@ -556,10 +567,10 @@ const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(30,1,.1,200);const POS=new THREE.Vector3(6.5,2.4,17.5);cam.position.copy(POS);
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
 caja.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xfff3e0,0x1a140c,.8));
-const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(6,8,10);scene.add(key);
-const rim=new THREE.DirectionalLight(0xd4a53c,1.4);rim.position.set(-8,4,-8);scene.add(rim);
-const fill=new THREE.DirectionalLight(0xffe7c4,.5);fill.position.set(-8,0,6);scene.add(fill);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a857e,1.25));
+const key=new THREE.DirectionalLight(0xffffff,1.9);key.position.set(5,7,11);scene.add(key);
+const rim=new THREE.DirectionalLight(0xffffff,1.1);rim.position.set(-8,4,-8);scene.add(rim);
+const fill=new THREE.DirectionalLight(0xffffff,.9);fill.position.set(-8,0,6);scene.add(fill);
 let gltf;try{gltf=await new GLTFLoader().loadAsync(BASE+'LeePerrySmith.glb');}catch(e){fallo();return;}
 const tl=new THREE.TextureLoader();
 const mapa=tl.load(BASE+'Map-COL.jpg');mapa.colorSpace=THREE.SRGBColorSpace;mapa.flipY=false;
@@ -573,7 +584,7 @@ const D=[];const v=new THREE.Vector3();
 for(let i=0;i<N;i++){const x=hp.getX(i),y=hp.getY(i),z=hp.getZ(i);v.set(x/1.75,(y-1.7)/2.3,(z-.15)/2.1);const r=v.length();v.normalize();D.push({x:v.x,y:v.y,z:v.z,r,ax:Math.abs(x)});}
 function capa(){const gg=geo.clone();gg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(N*4),4));
  const m=new THREE.Mesh(gg,new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,roughness:.9,alphaTest:.04}));g.add(m);return m}
-const pelo=capa(),barba=capa();
+const pelo=capa(),barba=capa(),cami=capa();cami.material.roughness=1;cami.material.alphaTest=.5;
 const C1=new THREE.Color(0x24170f);
 function estilo(id){const T=new Float32Array(N),A=new Float32Array(N),B=new Float32Array(N),BA=new Float32Array(N);
  for(let i=0;i<N;i++){const {x,y,z,r,ax}=D[i];const nz=ruido(x,y,z);
@@ -598,6 +609,10 @@ function estilo(id){const T=new Float32Array(N),A=new Float32Array(N),B=new Floa
  }return{T,A,B,BA};}
 const E={};CORTES.forEach(c=>E[c.id]=estilo(c.id));
 const cur={T:new Float32Array(N),A:new Float32Array(N),B:new Float32Array(N),BA:new Float32Array(N)};
+{const P=cami.geometry.attributes.position,Cc=cami.geometry.attributes.color;
+ for(let i=0;i<N;i++){const y=hp.getY(i),z=hp.getZ(i),x=hp.getX(i);const cuello=-1.35-(z>0?.45*sm(.2,1.2,z)*(1-sm(.6,1.1,Math.abs(x))):0);
+  const a=y<cuello?1:0;const t=.06;P.setXYZ(i,hp.getX(i)+hnr.getX(i)*t,y+hnr.getY(i)*t,z+hnr.getZ(i)*t);const k=.93+.05*ruido(x,y,z);Cc.setXYZW(i,k,k,k*.985,a);}
+ P.needsUpdate=true;Cc.needsUpdate=true;cami.geometry.computeVertexNormals();}
 const k0=new Float32Array(N);for(let i=0;i<N;i++){const d=D[i];k0[i]=.8+.4*ruido(d.x*2,d.y*2,d.z*2);}
 function aplicar(){for(const[m,TT,AA]of[[pelo,cur.T,cur.A],[barba,cur.B,cur.BA]]){const P=m.geometry.attributes.position,Cc=m.geometry.attributes.color;
   for(let i=0;i<N;i++){const t=TT[i]+.012;P.setXYZ(i,hp.getX(i)+hnr.getX(i)*t,hp.getY(i)+hnr.getY(i)*t,hp.getZ(i)+hnr.getZ(i)*t);const k=k0[i];Cc.setXYZW(i,C1.r*k,C1.g*k,C1.b*k,AA[i]);}
@@ -610,7 +625,7 @@ function tam(){const w=caja.clientWidth,h=caja.clientHeight;renderer.setSize(w,h
  cam.fov=w<640?38:30;cam.updateProjectionMatrix();}
 // miniaturas con el mismo modelo
 await new Promise(r=>{const ok=()=>mapa.image&&nmap.image;if(ok())r();else{const t=setInterval(()=>{if(ok()){clearInterval(t);r();}},100);setTimeout(()=>{clearInterval(t);r();},4000);}});
-const thumbs=[];renderer.setSize(240,240,false);cam.aspect=1;cam.clearViewOffset();cam.fov=24;cam.updateProjectionMatrix();cam.position.set(5,3.2,8.5);cam.lookAt(0,1.9,0);
+const thumbs=[];renderer.setSize(240,240,false);cam.aspect=1;cam.clearViewOffset();cam.fov=24;cam.updateProjectionMatrix();cam.position.set(8.5,3.6,4.5);cam.lookAt(0,2.1,0);
 for(const c of CORTES){fijar(E[c.id]);renderer.render(scene,cam);thumbs.push(renderer.domElement.toDataURL('image/png'));}
 cam.position.copy(POS);addEventListener('resize',tam);tam();
 havs.innerHTML=CORTES.map((c,i)=>`<button type="button" aria-label="Ver ${c.n}"><i></i><span><img src="${thumbs[i]}" alt="${c.n}"></span></button>`).join('');
