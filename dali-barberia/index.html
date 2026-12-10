@@ -334,19 +334,24 @@ dialog{background:#151515;color:#efe9dc}dialog .x{color:#efe9dc}
 /* Portada con selector de fotos */
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 .hero2{position:relative;height:100svh;min-height:560px;width:100%;overflow:hidden;color:#fff;font-family:'Geist',sans-serif}
+.h3d{position:absolute;inset:0;background:radial-gradient(60% 70% at 62% 48%,#2a2418 0%,#0d0d0d 70%)}
+.h3d canvas{display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y}
+.h3d canvas:active{cursor:grabbing}
+.h3d .err{position:absolute;inset:0;display:grid;place-items:center;color:#8f897f}
 .h2fondos div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .7s ease-out}
 .h2fondos div.on{opacity:1}
 .h2velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 45%,rgba(0,0,0,.65) 100%)}
-.h2cont{position:relative;z-index:10;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:120px 64px 32px}
+.h2cont{position:relative;z-index:10;pointer-events:none;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:120px 64px 32px}
 .h2top{display:flex;justify-content:space-between;align-items:flex-start;gap:64px}
 .h2top h1{max-width:40rem;font-weight:400;font-size:4.5rem;line-height:1.1;letter-spacing:-.025em}
 .h2desc{max-width:20rem;font-size:1rem;font-weight:500;line-height:1.65;color:rgba(255,255,255,.85);padding-top:8px;animation:fadeIn .5s ease}
 .h2bot{display:flex;flex-direction:column;gap:32px}
 .h2avs{display:flex;align-items:flex-end;gap:12px}
+.h2top,.h2bot{pointer-events:none}.h2avs,.h2meta a{pointer-events:auto}
 .h2avs button{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;flex-shrink:0}
 .h2avs i{width:4px;height:4px;border-radius:50%;background:#fff;opacity:0;transition:opacity .3s}
 .h2avs button.on i{opacity:1}
-.h2avs span{display:block;width:56px;height:56px;border-radius:50%;overflow:hidden;outline:2px solid transparent;outline-offset:2px;transition:outline-color .3s}
+.h2avs span{display:block;background:#1b1b1b;width:56px;height:56px;border-radius:50%;overflow:hidden;outline:2px solid transparent;outline-offset:2px;transition:outline-color .3s}
 .h2avs button.on span{outline-color:var(--oro)}
 .h2avs img{width:100%;height:100%;object-fit:cover}
 .h2meta{border-top:1px solid rgba(255,255,255,.2);padding-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:.875rem;font-weight:500}
@@ -395,20 +400,19 @@ dialog{background:#151515;color:#efe9dc}dialog .x{color:#efe9dc}
     <p class="dinfo">C. San Vicente de Paúl, 17<br>41010 Sevilla · Triana<br><a class="u" href="https://www.instagram.com/dalibarberia.triana/" target="_blank" rel="noopener">@dalibarberia.triana</a></p>
   </aside>
 
-  <section class="hero2" id="local" aria-label="Barbería Dalí">
-    <div class="h2fondos" id="fondos"></div>
-    <div class="h2velo"></div>
+  <section class="hero2" id="local" aria-label="Elige tu corte">
+    <div class="h3d" id="h3d" aria-hidden="true"></div>
     <div class="h2cont">
       <div class="h2top">
-        <h1>Barbería Dalí, tu barbería de confianza en&nbsp;Triana</h1>
+        <h1>Elige tu corte y míralo en&nbsp;3D</h1>
         <p class="h2desc" id="hdesc"></p>
       </div>
       <div class="h2bot">
-        <div class="h2avs" id="havs" role="tablist" aria-label="Fotos"></div>
+        <div class="h2avs" id="havs" aria-label="Cortes"></div>
         <div class="h2meta">
           <span id="hnom"></span>
           <span class="h2rol" id="hrol"></span>
-          <span class="h2fija">4,9 en Google · 203 reseñas</span>
+          <span class="h2fija">Arrastra para girar · modelo orientativo</span>
           <a href="https://booksy.com/es-es/86368_barberia-dali-triana_barberia_29971_sevilla" target="_blank" rel="noopener">Reservar cita</a>
         </div>
       </div>
@@ -501,22 +505,6 @@ const F={"g0": "grass-cs/AABkmLcK5TN9u3uNRYEgNNSlHAyFNVEmaMw6JlwSRNzoese7f3KMcTF
 
 const src=(k,w)=>F[k].startsWith("http")?F[k]:`https://lh3.googleusercontent.com/${F[k]}=w${w}-k-no`;
 
-// Portada: fotos con selector
-const SL=[
- {k:"l12",n:"El local",r:"C. San Vicente de Paúl, 17",d:"Barbería en Triana con cita previa. De lunes a viernes, de 9:30 a 14:00 y de 17:00 a 21:00; los sábados, de 9:30 a 14:00."},
- {k:"c0",n:"Corte fade clásico",r:"13 €",d:"Laterales y cuello a máquina en degradado. 25 minutos."},
- {k:"c2",n:"Corte y barba completa",r:"19,50 €",d:"Corte de pelo y barba larga con asesoramiento. Arreglo a tijera y cuchilla. 35 minutos."},
- {k:"c3",n:"Corte infantil",r:"11 €",d:"Para menores de 10 años. 30 minutos."},
- {k:"g8",n:"Dalí",r:"En cada rincón",d:"El retrato de Dalí preside el local, y su nombre está en los sillones y en el lavacabezas."},
- {k:"g6",n:"Cómo llegar",r:"Triana · Sevilla",d:"C. San Vicente de Paúl, 17, local 3. Reserva online en Booksy o llama al 854 75 86 07."}];
-const fondos=document.getElementById('fondos'),havs=document.getElementById('havs');
-fondos.innerHTML=SL.map(x=>`<div style="background-image:url('${src(x.k,1800)}')"></div>`).join('');
-havs.innerHTML=SL.map((x,i)=>`<button type="button" aria-label="Ver ${x.n}"><i></i><span><img src="${src(x.k,200)}" alt="${x.n}"></span></button>`).join('');
-const hd=document.getElementById('hdesc'),hn=document.getElementById('hnom'),hr=document.getElementById('hrol');
-const reanim=el=>{el.style.animation='none';void el.offsetWidth;el.style.animation='';};
-function ver(i){const x=SL[i];[...fondos.children].forEach((d,j)=>d.classList.toggle('on',j===i));[...havs.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)});
- hd.textContent=x.d;hn.textContent=x.n;hr.textContent=x.r;reanim(hd);reanim(hn);}
-[...havs.children].forEach((b,i)=>b.onclick=()=>ver(i));ver(0);
 
 // Menú
 const pag=document.getElementById('pagina');
@@ -540,6 +528,121 @@ const fijo=document.querySelector('.fijo');addEventListener('scroll',()=>fijo.cl
 document.querySelectorAll('[data-legal]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.legal).showModal();});
 document.querySelectorAll('dialog .x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
+</script>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const CORTES=[
+ {id:'fade',n:'Corte fade clásico',r:'13 €',d:'Laterales y cuello a máquina en degradado, con volumen arriba. 25 minutos.'},
+ {id:'low',n:'Corte low fade',r:'13 €',d:'Degradado bajo: los laterales se mantienen y el rebaje empieza cerca de la oreja. 30 minutos.'},
+ {id:'tijera',n:'Corte a tijera',r:'13 €',d:'Corte clásico de caballero, todo a tijera, con patillas y cuello adaptados y limpio a navaja. 25 minutos.'},
+ {id:'mullet',n:'Corte mullet',r:'13 €',d:'Corto por los lados y arriba, con largo en la nuca. 25 minutos.'},
+ {id:'basic',n:'Corte basic',r:'13 €',d:'Laterales y nuca al mismo número. 25 minutos.'},
+ {id:'barba',n:'Corte y barba completa',r:'19,50 €',d:'Corte de pelo y barba con asesoramiento. Arreglo a tijera y cuchilla. 35 minutos.'}];
+const caja=document.getElementById('h3d'),havs=document.getElementById('havs');
+const hd=document.getElementById('hdesc'),hn=document.getElementById('hnom'),hr=document.getElementById('hrol');
+const reanim=el=>{el.style.animation='none';void el.offsetWidth;el.style.animation='';};
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});}catch(e){caja.innerHTML='<p class="err">Tu navegador no puede mostrar el modelo 3D.</p>';}
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const mix=(a,b,t)=>a+(b-a)*t;
+const hash=(x,y,z)=>{const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)};
+function noise(x,y,z){const f=6;return (hash(Math.floor(x*f),Math.floor(y*f),Math.floor(z*f))*.6+hash(Math.floor(x*f*2.3),Math.floor(y*f*2.3),Math.floor(z*f*2.3))*.4)}
+// forma de la cabeza a partir de una dirección unitaria
+function forma(x,y,z,out){let X=x*.78,Y=y*1.02,Z=z*.9;
+ if(y<-.1){const t=sm(-.1,-1,y);X*=1-.38*t;Z=Z*(1-.12*t)+(z>0?.1*t:0);}
+ if(z<0&&y>-.3)Z*=1.06; if(z>.55)Z*=.97;
+ out.set(X,Y,Z);return out;}
+if(renderer){
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(2.2,.6,6.4);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
+caja.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xfff3e0,0x1a140c,.9));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(3,4,5);scene.add(key);
+const rim=new THREE.DirectionalLight(0xd4a53c,2.4);rim.position.set(-4,2,-4);scene.add(rim);
+const fill=new THREE.DirectionalLight(0xffe7c4,.6);fill.position.set(-4,0,3);scene.add(fill);
+const g=new THREE.Group();scene.add(g);
+const piel=new THREE.MeshStandardMaterial({color:0xd2b49a,roughness:.75});
+const v=new THREE.Vector3();
+// cabeza
+const hg=new THREE.SphereGeometry(1,128,96);const hp=hg.attributes.position;
+const dirs=[];for(let i=0;i<hp.count;i++){v.fromBufferAttribute(hp,i).normalize();dirs.push(v.clone());forma(v.x,v.y,v.z,v);hp.setXYZ(i,v.x,v.y,v.z);}hg.computeVertexNormals();
+g.add(new THREE.Mesh(hg,piel));
+// nariz, orejas, ojos, cuello y hombros
+const nariz=new THREE.Mesh(new THREE.SphereGeometry(.13,24,16),piel);nariz.scale.set(.75,1.3,1.1);nariz.position.set(0,-.12,.83);g.add(nariz);
+for(const sx of[-1,1]){const o=new THREE.Mesh(new THREE.SphereGeometry(.17,24,16),piel);o.scale.set(.45,1,.7);o.position.set(sx*.77,-.02,-.02);g.add(o);
+ const ojo=new THREE.Mesh(new THREE.SphereGeometry(.055,16,12),new THREE.MeshStandardMaterial({color:0x2b211b,roughness:.4}));ojo.position.set(sx*.27,.1,.76);ojo.scale.set(1,.7,.6);g.add(ojo);
+ const ceja=new THREE.Mesh(new THREE.CapsuleGeometry(.025,.16,4,8),new THREE.MeshStandardMaterial({color:0x2a1c14,roughness:.9}));ceja.rotation.z=Math.PI/2+sx*.12;ceja.position.set(sx*.27,.24,.77);g.add(ceja);}
+const boca=new THREE.Mesh(new THREE.CapsuleGeometry(.018,.16,4,8),new THREE.MeshStandardMaterial({color:0x9c6b5c,roughness:.7}));boca.rotation.z=Math.PI/2;boca.position.set(0,-.45,.76);g.add(boca);
+const cuello=new THREE.Mesh(new THREE.CylinderGeometry(.36,.42,1,40),piel);cuello.position.set(0,-1.05,-.08);g.add(cuello);
+const tela=new THREE.MeshStandardMaterial({color:0x151515,roughness:.95});
+const hombros=new THREE.Mesh(new THREE.SphereGeometry(1,48,32,0,Math.PI*2,0,Math.PI/2),tela);hombros.scale.set(1.55,.55,.8);hombros.position.set(0,-1.95,-.08);g.add(hombros);
+const cuelloCapa=new THREE.Mesh(new THREE.TorusGeometry(.43,.05,12,48),new THREE.MeshStandardMaterial({color:0xd4a53c,roughness:.5,metalness:.3}));cuelloCapa.rotation.x=Math.PI/2;cuelloCapa.position.set(0,-1.45,-.08);g.add(cuelloCapa);
+// pelo (capa sobre el cráneo) y barba
+function capa(){const geo=new THREE.SphereGeometry(1,128,96);const n=geo.attributes.position.count;geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*4),4));
+ const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,roughness:.95,alphaTest:.03,depthWrite:true}));g.add(m);return m}
+const pelo=capa(),barba=capa();
+const N=hp.count,base=[],nor=[];
+for(let i=0;i<N;i++){const p=new THREE.Vector3(hp.getX(i),hp.getY(i),hp.getZ(i));base.push(p);nor.push(p.clone().normalize());}
+const C1=new THREE.Color(0x2a1c14);
+function estilo(id){const T=new Float32Array(N),A=new Float32Array(N),B=new Float32Array(N),BA=new Float32Array(N);
+ for(let i=0;i<N;i++){const d=dirs[i],x=d.x,y=d.y,z=d.z,ax=Math.abs(x),nz=noise(x,y,z);
+  const lim=mix(-.55,.42,sm(-.2,.75,z));let ok=sm(lim-.05,lim+.05,y);
+  if(ax>.8&&Math.abs(z)<.3&&y<.18&&y>-.3)ok*=sm(.18,.3,Math.abs(z)+(y-.18<0?0:1));
+  const patilla=ax>.72&&z>.08&&z<.45&&y>-.28&&y<lim?1:0;ok=Math.max(ok,patilla*.9);
+  if(z>.6&&y<.4)ok=Math.min(ok,sm(.36,.46,y));
+  const top=sm(.28,.58,y);let t=0,a=0;
+  if(id==='fade'||id==='barba'){const lado=sm(-.35,.32,y);t=mix(mix(.004,.03,lado),.1+.08*nz+(z>.35?.04:0),top);a=ok*mix(.22,1,lado);}
+  else if(id==='low'){const lado=sm(-.62,-.15,y);t=mix(mix(.004,.05,lado),.11+.06*nz+(z>.35?.03:0),top);a=ok*mix(.25,1,lado);}
+  else if(id==='tijera'){t=mix(.055,.12+.04*nz,top);a=ok;if(y>.45&&Math.abs(x-.3)<.035&&z>-.4)t*=.45;}
+  else if(id==='mullet'){const atras=sm(-.15,-.45,z),lado=sm(-.2,.3,y);t=mix(mix(.004,.03,lado),.12+.06*nz,top);a=ok*mix(.22,1,lado);t=mix(t,.08+.04*nz,atras*(1-top));a=mix(a,ok,atras);}
+  else if(id==='basic'){t=.022+.006*nz;a=ok;}
+  T[i]=t;A[i]=a;
+  if(id==='barba'){const cara=z>-.05&&y<-.05&&y>-1.05;let b=cara?1:0;
+   b*=sm(-.02,-.2,y+ .22*sm(.25,.85,z));
+   const bigote=Math.abs(x)<.3&&z>.65&&y<-.28&&y>-.4;if(bigote)b=1;
+   if(Math.abs(x)<.2&&y<-.4&&y>-.5&&z>.6)b=0;
+   if(ax>.75&&Math.abs(z)<.15)b*=0;
+   B[i]=.045+.02*nz;BA[i]=b;}
+ }return{T,A,B,BA,tail:id==='mullet'?1:0};}
+const E={};CORTES.forEach(c=>E[c.id]=estilo(c.id));
+const cur={T:new Float32Array(N),A:new Float32Array(N),B:new Float32Array(N),BA:new Float32Array(N),tail:0};
+// cola del mullet
+const cola=new THREE.Mesh(new THREE.CylinderGeometry(.5,.47,.5,40,1,true,Math.PI*.62,Math.PI*.76),new THREE.MeshStandardMaterial({color:C1,roughness:.95,side:THREE.DoubleSide,transparent:true}));
+cola.position.set(0,-.78,-.08);g.add(cola);
+function aplicar(){for(const[m,TT,AA]of[[pelo,cur.T,cur.A],[barba,cur.B,cur.BA]]){const P=m.geometry.attributes.position,Cc=m.geometry.attributes.color;
+  for(let i=0;i<N;i++){const t=TT[i]+.006;P.setXYZ(i,base[i].x+nor[i].x*t,base[i].y+nor[i].y*t,base[i].z+nor[i].z*t);const k=.85+.3*noise(dirs[i].x*3,dirs[i].y*3,dirs[i].z*3);Cc.setXYZW(i,C1.r*k,C1.g*k,C1.b*k,AA[i]);}
+  P.needsUpdate=true;Cc.needsUpdate=true;m.geometry.computeVertexNormals();}
+ cola.material.opacity=cur.tail;cola.visible=cur.tail>.02;cola.scale.y=.3+.7*cur.tail;cola.position.y=-.65-.13*cur.tail;}
+let objetivo=E.fade,anim=1;
+function fijar(o){cur.T.set(o.T);cur.A.set(o.A);cur.B.set(o.B);cur.BA.set(o.BA);cur.tail=o.tail;aplicar();}
+const ctr=new OrbitControls(cam,renderer.domElement);ctr.target.set(0,-.25,0);ctr.enableZoom=false;ctr.enablePan=false;ctr.enableDamping=true;ctr.autoRotate=true;ctr.autoRotateSpeed=1.2;ctr.minPolarAngle=1.1;ctr.maxPolarAngle=1.75;
+renderer.domElement.addEventListener('pointerdown',()=>ctr.autoRotate=false);
+function tam(){const w=caja.clientWidth,h=caja.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+ if(w>900)cam.setViewOffset(w,h,-w*.16,0,w,h);else cam.setViewOffset(w,h,0,-h*.02,w,h);
+ cam.fov=w<640?40:30;cam.updateProjectionMatrix();}
+addEventListener('resize',tam);tam();
+// miniaturas: se renderizan con el mismo modelo
+const thumbs=[];const pos0=cam.position.clone();
+{const w=caja.clientWidth,h=caja.clientHeight;renderer.setSize(240,240,false);cam.aspect=1;cam.clearViewOffset();cam.fov=26;cam.updateProjectionMatrix();
+ cam.position.set(2.6,.9,3.2);cam.lookAt(0,-.05,0);
+ for(const c of CORTES){fijar(E[c.id]);renderer.render(scene,cam);thumbs.push(renderer.domElement.toDataURL('image/png'));}
+ cam.position.copy(pos0);tam();}
+havs.innerHTML=CORTES.map((c,i)=>`<button type="button" aria-label="Ver ${c.n}"><i></i><span><img src="${thumbs[i]}" alt="${c.n}"></span></button>`).join('');
+function ver(i){const c=CORTES[i];objetivo=E[c.id];anim=0;[...havs.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)});
+ hd.textContent=c.d;hn.textContent=c.n;hr.textContent=c.r;reanim(hd);reanim(hn);}
+[...havs.children].forEach((b,i)=>b.onclick=()=>ver(i));
+fijar(E.fade);ver(0);
+let ult=performance.now();
+(function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-ult)/1000);ult=now;
+ if(anim<1){anim=Math.min(1,anim+dt*2.2);const k=1-Math.pow(1-anim,3);
+  for(const key of['T','A','B','BA']){const a=cur[key],b=objetivo[key];for(let i=0;i<N;i++)a[i]+= (b[i]-a[i])*Math.min(1,k*.35+.1);}
+  cur.tail+=(objetivo.tail-cur.tail)*.2;if(anim===1){fijar(objetivo);}else aplicar();}
+ ctr.update();renderer.render(scene,cam);})(ult);
+}
 </script>
 </body>
 </html>
