@@ -330,6 +330,32 @@ dialog{background:#151515;color:#efe9dc}dialog .x{color:#efe9dc}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,13,13,.55) 0%,rgba(13,13,13,.72) 55%,#0d0d0d 100%)}
 .hero p{color:#efe9dc;text-shadow:0 1px 12px rgba(0,0,0,.6)}
 .bottom{padding-top:56px}
+
+/* Portada con selector de fotos */
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.hero2{position:relative;height:100svh;min-height:560px;width:100%;overflow:hidden;color:#fff;font-family:'Geist',sans-serif}
+.h2fondos div{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .7s ease-out}
+.h2fondos div.on{opacity:1}
+.h2velo{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.15) 45%,rgba(0,0,0,.65) 100%)}
+.h2cont{position:relative;z-index:10;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:120px 64px 32px}
+.h2top{display:flex;justify-content:space-between;align-items:flex-start;gap:64px}
+.h2top h1{max-width:40rem;font-weight:400;font-size:4.5rem;line-height:1.1;letter-spacing:-.025em}
+.h2desc{max-width:20rem;font-size:1rem;font-weight:500;line-height:1.65;color:rgba(255,255,255,.85);padding-top:8px;animation:fadeIn .5s ease}
+.h2bot{display:flex;flex-direction:column;gap:32px}
+.h2avs{display:flex;align-items:flex-end;gap:12px}
+.h2avs button{display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;flex-shrink:0}
+.h2avs i{width:4px;height:4px;border-radius:50%;background:#fff;opacity:0;transition:opacity .3s}
+.h2avs button.on i{opacity:1}
+.h2avs span{display:block;width:56px;height:56px;border-radius:50%;overflow:hidden;outline:2px solid transparent;outline-offset:2px;transition:outline-color .3s}
+.h2avs button.on span{outline-color:var(--oro)}
+.h2avs img{width:100%;height:100%;object-fit:cover}
+.h2meta{border-top:1px solid rgba(255,255,255,.2);padding-top:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;font-size:.875rem;font-weight:500}
+#hnom{animation:fadeIn .5s ease}
+.h2rol,.h2fija{color:rgba(255,255,255,.7)}
+.h2meta a{text-decoration:underline;text-underline-offset:4px;color:var(--oro);transition:color .2s}.h2meta a:hover{color:#fff}
+@media(max-width:1023px){.h2cont{padding:110px 40px 32px}.h2top h1{font-size:3rem}}
+@media(max-width:767px){.h2top{flex-direction:column;gap:24px}.h2fija{display:none}}
+@media(max-width:639px){.h2cont{padding:96px 24px 24px}.h2top h1{font-size:1.9rem}.h2desc{font-size:.875rem}.h2avs{gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.h2avs::-webkit-scrollbar{display:none}.h2avs span{width:40px;height:40px}.h2rol{display:none}.h2meta{padding-bottom:64px}}
 </style>
 </head>
 <body>
@@ -368,17 +394,23 @@ dialog{background:#151515;color:#efe9dc}dialog .x{color:#efe9dc}
     <p class="dinfo">C. San Vicente de Paúl, 17<br>41010 Sevilla · Triana<br><a class="u" href="https://www.instagram.com/dalibarberia.triana/" target="_blank" rel="noopener">@dalibarberia.triana</a></p>
   </aside>
 
-  <section class="hero" id="local">
-    <img class="fondo" data-f="l12" alt="" aria-hidden="true">
-    <h1><small>Barbería</small><span class="script">Dalí</span></h1>
-    <p>Barbería en Triana. Reserva tu cita online o llama al <span style="white-space:nowrap">854 75 86 07</span>.</p>
-  </section>
-
-  <section class="bottom">
-    <p>Corte fade, a tijera, mullet, barba y corte infantil. Con cita previa, de lunes a sábado.</p>
-    <div class="ctas">
-      <a href="https://booksy.com/es-es/86368_barberia-dali-triana_barberia_29971_sevilla" target="_blank" rel="noopener">Reservar cita</a>
-      <a href="https://www.google.com/maps/dir/?api=1&destination=Dali+Barberia,+C.+San+Vicente+de+Pa%C3%BAl+17,+41010+Sevilla" target="_blank" rel="noopener">Cómo llegar</a>
+  <section class="hero2" id="local" aria-label="Barbería Dalí">
+    <div class="h2fondos" id="fondos"></div>
+    <div class="h2velo"></div>
+    <div class="h2cont">
+      <div class="h2top">
+        <h1>Barbería Dalí, tu barbería de confianza en&nbsp;Triana</h1>
+        <p class="h2desc" id="hdesc"></p>
+      </div>
+      <div class="h2bot">
+        <div class="h2avs" id="havs" role="tablist" aria-label="Fotos"></div>
+        <div class="h2meta">
+          <span id="hnom"></span>
+          <span class="h2rol" id="hrol"></span>
+          <span class="h2fija">4,9 en Google · 203 reseñas</span>
+          <a href="https://booksy.com/es-es/86368_barberia-dali-triana_barberia_29971_sevilla" target="_blank" rel="noopener">Reservar cita</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -464,9 +496,26 @@ dialog{background:#151515;color:#efe9dc}dialog .x{color:#efe9dc}
 
 <script>
 // Fotos de la ficha de Google, SOLO para la demo
-const F={"g0": "grass-cs/AABkmLcK5TN9u3uNRYEgNNSlHAyFNVEmaMw6JlwSRNzoese7f3KMcTFiXHAqNpuNPO3P7IJ8f-K3jv1va_bMdFX4O8nivJeN14-zI_9HHQGfDWAM0YU1Pg__Flw43YVfqmd_ETYVhknL", "g5": "gps-cs-s/ANWiy9R9Wibmy8qTczqWDe_X_1JSyb2Z-IKsZxme9hSSlPdqqJl-9iglgeR_vBs1La2aC7DO2XW4dfJOESWW1Jut8zBdyGtRJoLsWoN6G7z0-DsvS9DASSGVXLYzL_rIXbkNTL1fHlG5", "g6": "gps-cs-s/ANWiy9SFM2Te98SMpXDH___GG4QJa1DTsTknGlTBO37c3IL1G7yPbwo9e3p5Cqs_rgv6I1IFxIi5xyysZu09CYjj1QmHal3iyYacvQ7NLmM3yVmpSYqRFeXnOIgy1IHO6GPL9oBAA40", "g7": "gps-cs-s/ANWiy9R7nMiSVkUyzXdtSdPKx_gC8KWeV1vbsE9aVhmKIRRnMIzbXBhXcto3z03PQyLJrmCf7uUsimdePcEQv10Di9isynyt-hWgfI1yhN1vVXVfpsLj2lw7yoI6-UQvrwmSdMUcw9bF2bYvArIF", "g8": "gps-cs-s/ANWiy9TmrM5bZ6_6oczNjmC3ygnmXSgELxlKW2oCvdliQyi-cQafe5fxvCSHWed0mnJWsYwupJ8QAYcnfsUjP_dK2ELNmuc1j5eMvAVXScyCsK9CzjKNSBYUDeE9pb4Fr90UaCijS1GX", "e_int2": "https://d375139ucebi94.cloudfront.net/region2/es/86368/biz_photo/dd7d7431a20849a9a61d4688207ae9-barberias-dali-triana-biz-photo-4c3e045653c74643ada5b9e27976dd-booksy.jpeg", "e_cuadro1": "https://d375139ucebi94.cloudfront.net/region2/es/86368/biz_photo/d295891c336d4f309c6bf368e54c5a-barberia-dali-triana-biz-photo-5132b885608447d28986ca1dff5ef8-booksy.jpeg", "e_cuadro2": "https://d375139ucebi94.cloudfront.net/region2/es/86368/biz_photo/05c0a2c1c6724ff9b63bf8cf237689-barberia-dali-triana-biz-photo-a4aab8629de94085878fa111c68f35-booksy.jpeg", "c0": "https://d375139ucebi94.cloudfront.net/region2/es/86368/inspiration/e1cdbd9b92524fbd8a97e5bdcddc63-barberia-dali-triana-inspiration-b4f648a3790a4a5ca069e6b870640c-booksy.jpeg", "c1": "https://d375139ucebi94.cloudfront.net/region2/es/86368/inspiration/9dc5a994231c4ce8aaf33ea31cb07c-barberia-dali-triana-inspiration-fa18dadb0e4f47f08eae6d5646470e-booksy.jpeg", "c3": "https://d375139ucebi94.cloudfront.net/region2/es/86368/inspiration/b55c8373a32b4309a291984fe55599-barberia-dali-triana-inspiration-ac4f364b285f47c9acc361e6e2a5fa-booksy.jpeg", "c6": "https://d375139ucebi94.cloudfront.net/region2/es/86368/inspiration/257a870de5874d4d8344fd3f0757be-barberia-dali-triana-inspiration-13046328fac148f7807524a68df1d1-booksy.jpeg", "l10": "gps-cs-s/ANWiy9RDVkaaw27ZNTfTUAbFM_hBNzAS-jVLQ-RyDa_yJebCUt3fCQsLHB1ZDIqvTcXftxm6-WCMC2j99m9D4TzCVhXGjemEjSwm_8iLO9T0BbeYrO9578KclHtu1nVwO1X0VpPsWDIX", "l11": "gps-cs-s/ANWiy9SEfjkchigZBbenZrppfbeiRKwfsWSyQ1-0jBjFbcZa80dE0Jmm-cc4WJBI8bXAesRc_ajQ1jbnPjEpIqidONTW00X8P02PbfXrQ4fWiXLj9-XNKHBZBaPP0j4ZONzfbI3fRWx5", "l12": "gps-cs-s/ANWiy9S04DZF8MphNdeY5QvLC0-uZNqQSj51APLxqxhzcittVjLkDELxcxaaDhqGIOWfrXD-i19im3y9ZZs6Qyu86__N_0Te6kgQglyTm-eJC93XmxO-HjUcVqLqxXWUEN8e86xToFzu", "l17": "gps-cs-s/ANWiy9TurJ6LSZVN8TCVSheX_3zyaxvjFba6xtnx34x7JKHH6RqBfLurMiIlcY4kl4eFvmV74zmGtiGaivvyLmfWLkgdIIgLDa969tmlnuP-qxXYSoFZWFcbnSThkY2kRkZ4__DZTGYz", "e_int1": "https://d375139ucebi94.cloudfront.net/region2/es/86368/biz_photo/f0b028b839de428c86ed6d0e64a548-barberias-dali-triana-biz-photo-747a5c292f4745778dd115680cd39b-booksy.jpeg"};
+const F={"g0": "grass-cs/AABkmLcK5TN9u3uNRYEgNNSlHAyFNVEmaMw6JlwSRNzoese7f3KMcTFiXHAqNpuNPO3P7IJ8f-K3jv1va_bMdFX4O8nivJeN14-zI_9HHQGfDWAM0YU1Pg__Flw43YVfqmd_ETYVhknL", "g5": "gps-cs-s/ANWiy9R9Wibmy8qTczqWDe_X_1JSyb2Z-IKsZxme9hSSlPdqqJl-9iglgeR_vBs1La2aC7DO2XW4dfJOESWW1Jut8zBdyGtRJoLsWoN6G7z0-DsvS9DASSGVXLYzL_rIXbkNTL1fHlG5", "g6": "gps-cs-s/ANWiy9SFM2Te98SMpXDH___GG4QJa1DTsTknGlTBO37c3IL1G7yPbwo9e3p5Cqs_rgv6I1IFxIi5xyysZu09CYjj1QmHal3iyYacvQ7NLmM3yVmpSYqRFeXnOIgy1IHO6GPL9oBAA40", "g7": "gps-cs-s/ANWiy9R7nMiSVkUyzXdtSdPKx_gC8KWeV1vbsE9aVhmKIRRnMIzbXBhXcto3z03PQyLJrmCf7uUsimdePcEQv10Di9isynyt-hWgfI1yhN1vVXVfpsLj2lw7yoI6-UQvrwmSdMUcw9bF2bYvArIF", "g8": "gps-cs-s/ANWiy9TmrM5bZ6_6oczNjmC3ygnmXSgELxlKW2oCvdliQyi-cQafe5fxvCSHWed0mnJWsYwupJ8QAYcnfsUjP_dK2ELNmuc1j5eMvAVXScyCsK9CzjKNSBYUDeE9pb4Fr90UaCijS1GX", "e_int2": "https://d375139ucebi94.cloudfront.net/region2/es/86368/biz_photo/dd7d7431a20849a9a61d4688207ae9-barberias-dali-triana-biz-photo-4c3e045653c74643ada5b9e27976dd-booksy.jpeg", "e_cuadro1": "https://d375139ucebi94.cloudfront.net/region2/es/86368/biz_photo/d295891c336d4f309c6bf368e54c5a-barberia-dali-triana-biz-photo-5132b885608447d28986ca1dff5ef8-booksy.jpeg", "e_cuadro2": "https://d375139ucebi94.cloudfront.net/region2/es/86368/biz_photo/05c0a2c1c6724ff9b63bf8cf237689-barberia-dali-triana-biz-photo-a4aab8629de94085878fa111c68f35-booksy.jpeg", "c0": "https://d375139ucebi94.cloudfront.net/region2/es/86368/inspiration/e1cdbd9b92524fbd8a97e5bdcddc63-barberia-dali-triana-inspiration-b4f648a3790a4a5ca069e6b870640c-booksy.jpeg", "c1": "https://d375139ucebi94.cloudfront.net/region2/es/86368/inspiration/9dc5a994231c4ce8aaf33ea31cb07c-barberia-dali-triana-inspiration-fa18dadb0e4f47f08eae6d5646470e-booksy.jpeg", "c3": "https://d375139ucebi94.cloudfront.net/region2/es/86368/inspiration/b55c8373a32b4309a291984fe55599-barberia-dali-triana-inspiration-ac4f364b285f47c9acc361e6e2a5fa-booksy.jpeg", "c6": "https://d375139ucebi94.cloudfront.net/region2/es/86368/inspiration/257a870de5874d4d8344fd3f0757be-barberia-dali-triana-inspiration-13046328fac148f7807524a68df1d1-booksy.jpeg", "l10": "gps-cs-s/ANWiy9RDVkaaw27ZNTfTUAbFM_hBNzAS-jVLQ-RyDa_yJebCUt3fCQsLHB1ZDIqvTcXftxm6-WCMC2j99m9D4TzCVhXGjemEjSwm_8iLO9T0BbeYrO9578KclHtu1nVwO1X0VpPsWDIX", "l11": "gps-cs-s/ANWiy9SEfjkchigZBbenZrppfbeiRKwfsWSyQ1-0jBjFbcZa80dE0Jmm-cc4WJBI8bXAesRc_ajQ1jbnPjEpIqidONTW00X8P02PbfXrQ4fWiXLj9-XNKHBZBaPP0j4ZONzfbI3fRWx5", "l12": "gps-cs-s/ANWiy9S04DZF8MphNdeY5QvLC0-uZNqQSj51APLxqxhzcittVjLkDELxcxaaDhqGIOWfrXD-i19im3y9ZZs6Qyu86__N_0Te6kgQglyTm-eJC93XmxO-HjUcVqLqxXWUEN8e86xToFzu", "l17": "gps-cs-s/ANWiy9TurJ6LSZVN8TCVSheX_3zyaxvjFba6xtnx34x7JKHH6RqBfLurMiIlcY4kl4eFvmV74zmGtiGaivvyLmfWLkgdIIgLDa969tmlnuP-qxXYSoFZWFcbnSThkY2kRkZ4__DZTGYz", "e_int1": "https://d375139ucebi94.cloudfront.net/region2/es/86368/biz_photo/f0b028b839de428c86ed6d0e64a548-barberias-dali-triana-biz-photo-747a5c292f4745778dd115680cd39b-booksy.jpeg", "c2": "https://d375139ucebi94.cloudfront.net/region2/es/86368/inspiration/b6e439f8700b4bc984ec84d042fd02-barberia-dali-triana-inspiration-13cd150f8c3f4e62b8ec4c6cae40b0-booksy.jpeg"};
 
 const src=(k,w)=>F[k].startsWith("http")?F[k]:`https://lh3.googleusercontent.com/${F[k]}=w${w}-k-no`;
+
+// Portada: fotos con selector
+const SL=[
+ {k:"l12",n:"El local",r:"C. San Vicente de Paúl, 17",d:"Barbería en Triana con cita previa. De lunes a viernes, de 9:30 a 14:00 y de 17:00 a 21:00; los sábados, de 9:30 a 14:00."},
+ {k:"c0",n:"Corte fade clásico",r:"13 €",d:"Laterales y cuello a máquina en degradado. 25 minutos."},
+ {k:"c2",n:"Corte y barba completa",r:"19,50 €",d:"Corte de pelo y barba larga con asesoramiento. Arreglo a tijera y cuchilla. 35 minutos."},
+ {k:"c3",n:"Corte infantil",r:"11 €",d:"Para menores de 10 años. 30 minutos."},
+ {k:"g8",n:"Dalí",r:"En cada rincón",d:"El retrato de Dalí preside el local, y su nombre está en los sillones y en el lavacabezas."},
+ {k:"g6",n:"Cómo llegar",r:"Triana · Sevilla",d:"C. San Vicente de Paúl, 17, local 3. Reserva online en Booksy o llama al 854 75 86 07."}];
+const fondos=document.getElementById('fondos'),havs=document.getElementById('havs');
+fondos.innerHTML=SL.map(x=>`<div style="background-image:url('${src(x.k,1800)}')"></div>`).join('');
+havs.innerHTML=SL.map((x,i)=>`<button type="button" aria-label="Ver ${x.n}"><i></i><span><img src="${src(x.k,200)}" alt="${x.n}"></span></button>`).join('');
+const hd=document.getElementById('hdesc'),hn=document.getElementById('hnom'),hr=document.getElementById('hrol');
+const reanim=el=>{el.style.animation='none';void el.offsetWidth;el.style.animation='';};
+function ver(i){const x=SL[i];[...fondos.children].forEach((d,j)=>d.classList.toggle('on',j===i));[...havs.children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-pressed',j===i)});
+ hd.textContent=x.d;hn.textContent=x.n;hr.textContent=x.r;reanim(hd);reanim(hn);}
+[...havs.children].forEach((b,i)=>b.onclick=()=>ver(i));ver(0);
 
 // Menú
 const pag=document.getElementById('pagina');
