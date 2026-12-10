@@ -584,7 +584,7 @@ const D=[];const v=new THREE.Vector3();
 for(let i=0;i<N;i++){const x=hp.getX(i),y=hp.getY(i),z=hp.getZ(i);v.set(x/1.75,(y-1.7)/2.3,(z-.15)/2.1);const r=v.length();v.normalize();D.push({x:v.x,y:v.y,z:v.z,r,ax:Math.abs(x)});}
 function capa(){const gg=geo.clone();gg.setAttribute('color',new THREE.BufferAttribute(new Float32Array(N*4),4));
  const m=new THREE.Mesh(gg,new THREE.MeshStandardMaterial({vertexColors:true,transparent:true,roughness:.9,alphaTest:.04}));g.add(m);return m}
-const pelo=capa(),barba=capa(),cami=capa();cami.material.roughness=1;cami.material.alphaTest=.5;
+const pelo=capa(),barba=capa(),cami=capa();cami.material.roughness=1;cami.material.alphaTest=.02;
 const C1=new THREE.Color(0x24170f);
 function estilo(id){const T=new Float32Array(N),A=new Float32Array(N),B=new Float32Array(N),BA=new Float32Array(N);
  for(let i=0;i<N;i++){const {x,y,z,r,ax}=D[i];const nz=ruido(x,y,z);
@@ -611,7 +611,7 @@ const E={};CORTES.forEach(c=>E[c.id]=estilo(c.id));
 const cur={T:new Float32Array(N),A:new Float32Array(N),B:new Float32Array(N),BA:new Float32Array(N)};
 {const P=cami.geometry.attributes.position,Cc=cami.geometry.attributes.color;
  for(let i=0;i<N;i++){const y=hp.getY(i),z=hp.getZ(i),x=hp.getX(i);const cuello=-1.35-(z>0?.45*sm(.2,1.2,z)*(1-sm(.6,1.1,Math.abs(x))):0);
-  const a=y<cuello?1:0;const t=.06;P.setXYZ(i,hp.getX(i)+hnr.getX(i)*t,y+hnr.getY(i)*t,z+hnr.getZ(i)*t);const k=.93+.05*ruido(x,y,z);Cc.setXYZW(i,k,k,k*.985,a);}
+  const a=sm(cuello+.12,cuello-.12,y);const t=.06;P.setXYZ(i,hp.getX(i)+hnr.getX(i)*t,y+hnr.getY(i)*t,z+hnr.getZ(i)*t);const k=.93+.05*ruido(x,y,z);Cc.setXYZW(i,k,k,k*.985,a);}
  P.needsUpdate=true;Cc.needsUpdate=true;cami.geometry.computeVertexNormals();}
 const k0=new Float32Array(N);for(let i=0;i<N;i++){const d=D[i];k0[i]=.8+.4*ruido(d.x*2,d.y*2,d.z*2);}
 function aplicar(){for(const[m,TT,AA]of[[pelo,cur.T,cur.A],[barba,cur.B,cur.BA]]){const P=m.geometry.attributes.position,Cc=m.geometry.attributes.color;
@@ -625,7 +625,7 @@ function tam(){const w=caja.clientWidth,h=caja.clientHeight;renderer.setSize(w,h
  cam.fov=w<640?38:30;cam.updateProjectionMatrix();}
 // miniaturas con el mismo modelo
 await new Promise(r=>{const ok=()=>mapa.image&&nmap.image;if(ok())r();else{const t=setInterval(()=>{if(ok()){clearInterval(t);r();}},100);setTimeout(()=>{clearInterval(t);r();},4000);}});
-const thumbs=[];renderer.setSize(240,240,false);cam.aspect=1;cam.clearViewOffset();cam.fov=24;cam.updateProjectionMatrix();cam.position.set(8.5,3.6,4.5);cam.lookAt(0,2.1,0);
+const thumbs=[];renderer.setSize(240,240,false);cam.aspect=1;cam.clearViewOffset();cam.fov=24;cam.updateProjectionMatrix();cam.position.set(12,3,8);cam.lookAt(0,1.7,0);
 for(const c of CORTES){fijar(E[c.id]);renderer.render(scene,cam);thumbs.push(renderer.domElement.toDataURL('image/png'));}
 cam.position.copy(POS);addEventListener('resize',tam);tam();
 havs.innerHTML=CORTES.map((c,i)=>`<button type="button" aria-label="Ver ${c.n}"><i></i><span><img src="${thumbs[i]}" alt="${c.n}"></span></button>`).join('');
